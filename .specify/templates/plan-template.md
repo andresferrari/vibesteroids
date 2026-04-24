@@ -17,21 +17,51 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: [e.g., Python 3.11+ or NEEDS CLARIFICATION]  
+**Game Framework**: [e.g., pygame, pyglet, arcade, or NEEDS CLARIFICATION]  
+**Rendering**: [e.g., hardware surfaces, OpenGL, or NEEDS CLARIFICATION]  
+**Testing**: [e.g., pytest with game state mocks or NEEDS CLARIFICATION]  
+**Target Platform**: [e.g., Desktop (Windows/Mac/Linux), Web (WASM), or NEEDS CLARIFICATION]
+**Project Type**: [2D arcade game]  
+**Performance Goals**: [60 FPS minimum, target frame times: ≤8ms physics, ≤8ms rendering, 
+                        ≤1ms input, ≤3ms logic, 4ms reserve]  
+**Constraints**: [e.g., no frame drops during max entity count, deterministic replay support, 
+                  or NEEDS CLARIFICATION]  
+**Scale/Scope**: [e.g., max concurrent entities, screen resolution, level count, 
+                  or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+**I. Code Clarity & Maintainability**
+- [ ] Feature responsibilities clearly separated (physics/collision/rendering/input/logic)
+- [ ] No god objects or monolithic update loops
+- [ ] Type hints used throughout, magic numbers replaced with constants
+
+**II. Performance-First Design**
+- [ ] Performance budget allocated (≤8ms physics, ≤8ms rendering, ≤1ms input, ≤3ms logic)
+- [ ] Profiling plan documented for frame-critical code
+- [ ] Spatial partitioning planned if entity count >50
+- [ ] Hardware acceleration strategy identified
+
+**III. Test-Driven Development**
+- [ ] Test plan covers: unit tests (game logic), integration tests (subsystem interactions), 
+      gameplay verification (progression, game-over)
+- [ ] Edge cases identified (boundaries, zero velocities, concurrent collisions)
+- [ ] 85%+ code coverage target achievable
+
+**IV. Deterministic Simulation**
+- [ ] Seedable RNG planned for reproducibility
+- [ ] Fixed time-step physics documented
+- [ ] Game state serialization strategy defined
+- [ ] Delta-time handling prevents spiral-of-death
+
+**V. Modular Architecture**
+- [ ] Clear interfaces between: input, physics, collision, rendering, audio, state management
+- [ ] Entity composition over inheritance
+- [ ] Configuration externalized (spawn rates, difficulty, physics constants)
+- [ ] Game logic decoupled from rendering implementation
 
 ## Project Structure
 
@@ -51,48 +81,42 @@ specs/[###-feature]/
 <!--
   ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
   for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
+  real paths. The delivered plan must not include Option labels.
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+# Game Project Structure (DEFAULT for 2D arcade games)
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+├── entities/          # Game entities (player, enemies, projectiles)
+├── systems/           # Game systems (physics, collision, rendering, input)
+├── scenes/            # Game scenes/states (menu, gameplay, game-over)
+├── config/            # Configuration (difficulty, spawn rates, constants)
+└── utils/             # Utilities (math, spatial partitioning, object pools)
 
 tests/
-├── contract/
-├── integration/
-└── unit/
+├── unit/              # Unit tests (game logic, collision math, scoring)
+├── integration/       # Integration tests (subsystem interactions)
+└── gameplay/          # Gameplay verification tests (progression, win/lose)
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
+assets/                # Game assets (sprites, sounds, fonts)
+└── [organized by type]
 
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
+# [REMOVE IF UNUSED] Alternative: Modular game architecture
+game/
+├── core/              # Core game loop and engine
+├── entities/          # Entity management and components
+├── physics/           # Physics simulation
+├── rendering/         # Rendering system
+├── audio/             # Audio system
+└── input/             # Input handling
 
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+tests/
+└── [same as above]
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+directories captured above. For game projects, justify whether monolithic or 
+modular architecture based on complexity and team size.]
 
 ## Complexity Tracking
 

@@ -20,10 +20,9 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Game project**: `src/entities/`, `src/systems/`, `src/scenes/`, `tests/` at repository root
+- **Modular game**: `game/core/`, `game/entities/`, `game/physics/`, `game/rendering/`
+- Paths shown below assume standard game structure - adjust based on plan.md structure
 
 <!-- 
   ============================================================================
@@ -56,18 +55,23 @@ description: "Task list template for feature implementation"
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-**Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
+**Purpose**: Core game infrastructure that MUST be complete before ANY user story can be implemented
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-Examples of foundational tasks (adjust based on your project):
+Examples of foundational tasks for game projects (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Setup game loop with fixed time-step physics (deterministic updates)
+- [ ] T005 [P] Implement base entity system with composition architecture
+- [ ] T006 [P] Setup rendering system with hardware acceleration
+- [ ] T007 [P] Create input handling system with event queue
+- [ ] T008 Implement physics system with spatial partitioning (for >50 entities)
+- [ ] T009 [P] Setup collision detection framework
+- [ ] T010 [P] Create configuration system for game constants (externalized tuning)
+- [ ] T011 [P] Implement seedable RNG for deterministic gameplay
+- [ ] T012 [P] Setup game state serialization for testing/replay
+- [ ] T013 [P] Configure performance profiling and frame time monitoring
+- [ ] T014 [P] Create object pooling system for frequently spawned entities
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -83,17 +87,19 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T015 [P] [US1] Unit tests for game mechanic in tests/unit/test_[mechanic].py
+- [ ] T016 [P] [US1] Integration test for system interaction in tests/integration/test_[name].py
+- [ ] T017 [P] [US1] Gameplay verification test in tests/gameplay/test_[scenario].py
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T018 [P] [US1] Create [Entity] class in src/entities/[entity].py
+- [ ] T019 [P] [US1] Create [Component] in src/entities/[component].py
+- [ ] T020 [US1] Implement [System] in src/systems/[system].py (depends on T018, T019)
+- [ ] T021 [US1] Add game mechanic in src/scenes/[scene].py
+- [ ] T022 [US1] Configure game constants in src/config/[feature].py
+- [ ] T023 [US1] Add collision logic for [entity interaction]
+- [ ] T024 [US1] Implement spawn/despawn logic with object pooling
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -107,15 +113,16 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T025 [P] [US2] Unit tests for game mechanic in tests/unit/test_[mechanic].py
+- [ ] T026 [P] [US2] Integration test for system interaction in tests/integration/test_[name].py
+- [ ] T027 [P] [US2] Gameplay verification test in tests/gameplay/test_[scenario].py
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T028 [P] [US2] Create [Entity] class in src/entities/[entity].py
+- [ ] T029 [US2] Implement [System] in src/systems/[system].py
+- [ ] T030 [US2] Add game mechanic in src/scenes/[scene].py
+- [ ] T031 [US2] Integrate with User Story 1 components (if needed)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -150,11 +157,14 @@ Examples of foundational tasks (adjust based on your project):
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
+- [ ] TXXX [P] Performance profiling and optimization (verify frame budget compliance)
+- [ ] TXXX [P] Additional edge-case testing (boundaries, concurrent collisions, zero velocities)
+- [ ] TXXX Code cleanup and refactoring for clarity
+- [ ] TXXX [P] Documentation updates (README, quickstart, game mechanics)
+- [ ] TXXX [P] Difficulty tuning via configuration adjustments
+- [ ] TXXX [P] Additional unit tests (if coverage <85%) in tests/unit/
+- [ ] TXXX [P] Asset optimization (sprite sheets, audio compression)
+- [ ] TXXX Frame time budget validation across all scenarios
 - [ ] TXXX Run quickstart.md validation
 
 ---
@@ -199,12 +209,14 @@ Examples of foundational tasks (adjust based on your project):
 
 ```bash
 # Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+Task: "Unit tests for [mechanic] in tests/unit/test_[mechanic].py"
+Task: "Integration test for [system interaction] in tests/integration/test_[name].py"
+Task: "Gameplay verification in tests/gameplay/test_[scenario].py"
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+# Launch all entities/components for User Story 1 together:
+Task: "Create [Entity] class in src/entities/[entity].py"
+Task: "Create [Component] in src/entities/[component].py"
+Task: "Configure game constants in src/config/[feature].py"
 ```
 
 ---

@@ -18,6 +18,13 @@
   - Tested independently
   - Deployed independently
   - Demonstrated to users independently
+  
+  GAME-SPECIFIC GUIDANCE:
+  - Focus on player-facing mechanics and gameplay experiences (not technical systems)
+  - P1 should be the core gameplay loop that makes the game playable
+  - Each story should be demonstrable through actual gameplay
+  - Acceptance scenarios should be testable through game state assertions
+  - Consider edge cases: collision boundaries, spawn timing, game-over conditions
 -->
 
 ### User Story 1 - [Brief Title] (Priority: P1)
@@ -105,14 +112,17 @@
 <!--
   ACTION REQUIRED: Define measurable success criteria.
   These must be technology-agnostic and measurable.
+  
+  GAME-SPECIFIC: Include performance criteria (frame rates), gameplay balance
+  metrics (difficulty curves, progression), and player experience indicators.
 -->
 
 ### Measurable Outcomes
 
-- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
-- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
-- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+- **SC-001**: [Performance metric, e.g., "Game maintains 60 FPS with 100+ entities on screen"]
+- **SC-002**: [Gameplay metric, e.g., "Average player survives 30-45 seconds in first level"]
+- **SC-003**: [Balance metric, e.g., "Players can complete level 1 within 3 attempts on average"]
+- **SC-004**: [Experience metric, e.g., "No input lag perceivable (<16ms input-to-visual response)"]
 
 ## Assumptions
 
