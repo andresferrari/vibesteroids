@@ -1,4 +1,4 @@
-"""Main entry point for Asteroids game.
+"""Main entry point for Vibesteroids game.
 
 Constitution principle: Externalize Configuration, Code Clarity.
 """
@@ -18,7 +18,7 @@ def parse_args() -> argparse.Namespace:
         Parsed arguments
     """
     parser = argparse.ArgumentParser(
-        description="Asteroids - Classic arcade game with vector graphics"
+        description="Vibesteroids - Classic arcade game with vector graphics"
     )
 
     parser.add_argument(
@@ -81,7 +81,7 @@ def main() -> int:
         scene = GameplayScene(game_loop=loop)
 
         # Run game
-        print("Starting Asteroids...")
+        print("Starting Vibesteroids...")
         if settings.rng_seed is not None:
             print(f"Using RNG seed: {settings.rng_seed}")
         if settings.debug_mode:
