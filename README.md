@@ -1,6 +1,6 @@
-# Asteroids Game Clone
+# Vibesteroids
 
-Classic Asteroids arcade game implemented in Python with monochrome vector graphics.
+Vibesteroids is a classic Asteroids clone implemented in Python with monochrome vector graphics.
 
 ## Features
 
@@ -14,7 +14,7 @@ Classic Asteroids arcade game implemented in Python with monochrome vector graph
 ## Requirements
 
 - Python 3.11 or higher
-- macOS 11+ or Ubuntu 20.04+ (Linux)
+- Windows 10+, macOS 11+, or Ubuntu 20.04+ (Linux)
 - SDL2 libraries (Linux only - see installation below)
 
 ## Quick Start
@@ -26,6 +26,10 @@ Classic Asteroids arcade game implemented in Python with monochrome vector graph
 python3 -m venv .venv
 source .venv/bin/activate  # On macOS/Linux
 
+# Windows only:
+.venv\Scripts\activate   # On Windows (cmd)
+.venv\Scripts\Activate.ps1  # On Windows (PowerShell)
+
 # Install dependencies
 pip install -r requirements.txt
 
@@ -36,6 +40,13 @@ python -c "import pygame; print(f'pygame {pygame.version.ver} installed')"
 **Alternative: Editable Install** (for package development):
 ```bash
 source .venv/bin/activate
+pip install --upgrade pip setuptools
+pip install -e ".[dev]"
+```
+
+Windows (PowerShell) equivalent:
+```powershell
+.venv\Scripts\Activate.ps1
 pip install --upgrade pip setuptools
 pip install -e ".[dev]"
 ```

@@ -1,7 +1,7 @@
 [project]
 name = "asteroids"
 version = "0.1.0"
-description = "Classic Asteroids arcade game clone with monochrome vector graphics"
+description = "Vibesteroids: classic Asteroids arcade game clone with monochrome vector graphics"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

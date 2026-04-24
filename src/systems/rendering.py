@@ -27,7 +27,7 @@ class RenderingSystem:
         self,
         width: int = CONSTANTS.SCREEN_WIDTH,
         height: int = CONSTANTS.SCREEN_HEIGHT,
-        title: str = "Asteroids",
+        title: str = "Vibesteroids",
     ) -> None:
         """Initialize rendering system.
 
@@ -45,7 +45,11 @@ class RenderingSystem:
         if settings.fullscreen:
             flags |= pygame.FULLSCREEN
 
-        self.screen = pygame.display.set_mode((width, height), flags, vsync=settings.vsync)
+        try:
+            self.screen = pygame.display.set_mode((width, height), flags, vsync=settings.vsync)
+        except (TypeError, pygame.error):
+            # Fallback for platforms/drivers that do not support explicit vsync.
+            self.screen = pygame.display.set_mode((width, height), flags)
         pygame.display.set_caption(title)
 
         # Font for UI text
